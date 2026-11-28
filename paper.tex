@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newtheorem{theorem}{Theorem}
+
+\title{Finite Moment Data Cannot Force Spectral Positivity}
+\author{Aliaksei Shautsou}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How many power traces does it take to detect a negative eigenvalue?
+For every fixed moment order, Lagrange interpolation gives two rational
+diagonal matrices with identical power traces through that order. One is
+positive semidefinite. The other has eigenvalue $-1/2$ with arbitrarily
+small relative multiplicity. The matrices can have the same positive index.
+Conversely, if the matrix size and a spectral gap are specified, a Chebyshev
+polynomial bounds the number of eigenvalues below the gap.
+This expository note derives both statements from classical moment methods.
+\end{abstract}
+
+\section{An example with two moments}
+Consider the following three diagonal matrices of size $16$. Each entry
+in the table is the multiplicity of the eigenvalue at the top of its column.
+\[
+\begin{array}{l|rrrrr}
+ &-1/2&0&1/4&1/2&3/4\\ \hline
+ A &0&1&7&3&5\\
+ B &1&0&0&15&0\\
+ C &0&0&10&0&6
+\end{array}
+\]
+All three have trace $7$ and trace of the square $4$. Thus these two
+moments are compatible with a singular positive semidefinite matrix $A$,
+an indefinite matrix $B$, and a positive definite matrix $C$. Moreover,
+$A$ and $B$ each have exactly $15$ positive eigenvalues. Appending the
+same positive diagonal entries to all three preserves their moment
+equalities and makes the single negative eigenvalue as sparse as desired.
+
+The same phenomenon occurs for every fixed number of moments when the
+dimension may grow. Section~\ref{sec:construction} gives an exact
+construction. Section~\ref{sec:bound} shows what becomes detectable once
+the dimension and the size of the negative eigenvalue are fixed. Throughout,
+$\tr$ is the ordinary, unnormalized trace, and eigenvalues are counted
+with multiplicity.
+
+De las Cuevas, Fritz and Netzer \cite[Theorem~9 and Example~10]{DeLasCuevas}
+study the distance to the positive semidefinite cone for \emph{given}
+truncated matrix moments. Their finite matrices can approach the prescribed
+moments arbitrarily closely, and their example shows why exact attainment
+can fail. Theorem~\ref{thm:construction} chooses the moment data, which is
+what permits exact agreement with rational diagonal entries.
+
+\clearpage
+\section{Matching a prescribed number of moments}\label{sec:construction}
+For a Hermitian matrix $H$, write $n_+(H),n_0(H),n_-(H)$ for the numbers
+of positive, zero, and negative eigenvalues.
+\begin{theorem}\label{thm:construction}
+For every integer $m\geq0$ and every $\delta>0$, there are rational diagonal
+matrices $A,B,C$ of the same size $N$ with
+\[
+ \spec(A)\subset[0,1),\qquad \spec(B)\subset\{-1/2\}\cup(0,1),
+ \qquad \spec(C)\subset(0,1).
+\]
+For every real polynomial $p$ of degree at most $m$,
+$\tr p(A)=\tr p(B)=\tr p(C)$. The matrix $B$ is indefinite, and
+\[
+ n_+(A)=n_+(B),\qquad 1\leq n_0(A)=n_-(B)<\delta N.
+\]
+\end{theorem}
+
+\begin{proof}
+Take $m+1$ distinct rational points $x_0,\ldots,x_m$ in $(0,1)$, each
+initially of mass $1/(m+1)$. Their cardinal Lagrange polynomials
+$\ell_i$ satisfy the interpolation identity
+\[
+  p(u)=\sum_{i=0}^m \ell_i(u)p(x_i),\qquad
+  \ell_i(u)=\prod_{j\ne i}\frac{u-x_j}{x_i-x_j}
+  \quad(\deg p\leq m).
+\]
+For $u=0$ or $u=-1/2$, insert mass $t$ at $u$ and change the mass at
+$x_i$ to $w_i(u)=1/(m+1)-t\ell_i(u)$. Choose the same rational $t$ with
+$0<t<\delta$ small enough that all $2(m+1)$ node weights are positive.
+This is possible since all start at $1/(m+1)$ when $t=0$. Interpolation gives
+\[
+ t\,p(u)+\sum_i w_i(u)p(x_i)=\frac{1}{m+1}\sum_i p(x_i).
+\]
+In particular the masses sum to one. All weights are rational, so choose
+a common denominator $N$ for both new measures and the initial one. Repeat
+each atom on a diagonal according to $N$ times its mass. The three resulting
+matrices are $A$ (for $u=0$), $B$ (for $u=-1/2$), and $C$ (the initial
+measure). The trace identities follow from the displayed equality.
+The exceptional atom has integer multiplicity $tN$ on each of the first
+two diagonals, and both have $N-tN$ positive entries.
+\end{proof}
+
+Since $C$ is positive definite, $n_0(C)=0$ and $n_+(C)=N$.
+Thus comparing $C$ with $B$ gives the same moments while both index
+equalities in the theorem fail.
+
+The interpolation identity is classical \cite[eq.~(2.1)]{BerrutTrefethen}.
+The prescribed atom also has a general explanation in the theory of
+truncated moments. On $\{x_0,\ldots,x_m,u\}$, any polynomial of degree at
+most $m$ that is nonnegative there and has average zero on the $x_i$ must
+vanish identically. Thus averaging over the nodes is a strictly positive
+moment functional. The prescribed-atom theorem of di Dio and
+Schm\"udgen \cite[Theorem~15 in the preprint]{diDioSchmuedgen} gives a
+representing measure with an atom at $u$. The interpolation formula
+specifies its mass and keeps all weights rational.
+
+\clearpage
+\section{Counting eigenvalues below a threshold}\label{sec:bound}
+\begin{theorem}\label{thm:bound}
+Let $A,B$ be Hermitian matrices of size $N$ with $\spec(A)\subset[0,1]$
+and $\spec(B)\subset[-1,1]$. Suppose $\tr(A^k)=\tr(B^k)$ for
+$0\leq k\leq2d$, where $d\geq1$ is an integer. For $0<a\leq1$, let
+$r_a(B)$ count the eigenvalues of $B$ in $[-1,-a]$. Then
+\[
+   r_a(B)\leq\frac{N}{T_d(1+2a)^2},
+\]
+where $T_d$ is the Chebyshev polynomial of the first kind.
+\end{theorem}
+\begin{proof}
+The weak duality bound for a moment problem majorizes the indicator of a
+set by a polynomial of available degree \cite[Theorem~2.1]{BertsimasPopescu}.
+Here take $q(x)=T_d(2x-1)^2/T_d(1+2a)^2$. On $[0,1]$ its numerator is
+at most one. For $x\leq-a$ the numerator is at least $T_d(1+2a)^2$,
+by parity and the identity $T_d(u)=\cosh(d\arcosh u)$ for $u\geq1$
+\cite[eq.~(18.5.1)]{DLMF}. As $q$ is nonnegative and has degree $2d$,
+\[
+  r_a(B)\leq\tr q(B)=\tr q(A)\leq N/T_d(1+2a)^2 .
+\]
+\end{proof}
+The right side is strictly below one exactly when
+\[
+ d>\frac{\arcosh\sqrt{N}}{\arcosh(1+2a)}.
+\]
+Since the count is an integer, the least $d$ at which this bound forces
+zero is the floor of the displayed ratio plus one. This cutoff is specific
+to the stated bound. Independently, the first $N$ power sums determine the
+characteristic polynomial by Newton's identities and thus recover the
+entire spectrum.
+
+\paragraph{Preparation.}
+AI tools, including OpenAI Codex, assisted with drafting, source comparison
+and manuscript preparation.
+\raggedright
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}
